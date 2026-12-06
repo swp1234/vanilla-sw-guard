@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vanilla-sw-guard — Interactive Rule Tester | DopaBrain OSS</title>
+  <meta name="description" content="Zero-dependency AdSense-safe Service Worker fetch guard live rule tester.">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    .wrap { max-width: 720px; margin: 0 auto; background: #1e293b; border-radius: 16px; padding: 24px; border: 1px solid #334155; }
+    input, select, button { min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font: inherit; }
+    button { background: #14b8a6; color: #042f2e; font-weight: 800; border: 0; cursor: pointer; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    pre { background: #020617; padding: 14px; border-radius: 10px; overflow-x: auto; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>vanilla-sw-guard</h1>
+    <p>AdSense-safe Service Worker fetch &amp; cache guard used across <a href="https://dopabrain.com/">DopaBrain</a> web apps.</p>
+    <div class="row">
+      <select id="method"><option>GET</option><option>POST</option></select>
+      <input id="url" value="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" style="flex:1;min-width:220px;">
+      <button type="button" id="checkBtn">Test Fetch Rule</button>
+    </div>
+    <pre id="out"></pre>
+    <p><a href="https://github.com/swp1234/vanilla-sw-guard">GitHub Repository (MIT)</a> · <a href="https://dopabrain.com/">DopaBrain</a></p>
+  </div>
+  <script type="module">
+    import { shouldInterceptFetch, isCacheableResponse } from './src/sw-guard.js';
+    const ORIGIN = 'https://dopabrain.com';
+    function run() {
+      const m = document.getElementById('method').value;
+      const u = document.getElementById('url').value.trim();
+      const intercept = shouldInterceptFetch({ method: m, url: u }, ORIGIN);
+      const res = { intercepted: intercept, basic200Cacheable: isCacheableResponse({ ok: true, status: 200, type: 'basic' }), opaqueCacheable: isCacheableResponse({ ok: true, status: 200, type: 'opaque' }) };
+      document.getElementById('out').textContent = JSON.stringify(res, null, 2);
+    }
+    document.getElementById('checkBtn').addEventListener('click', run);
+    run();
+  </script>
+</body>
+</html>

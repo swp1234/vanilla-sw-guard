@@ -1,0 +1,19 @@
+{
+  "name": "vanilla-sw-guard",
+  "version": "1.0.0",
+  "description": "AdSense-safe and analytics-safe Service Worker fetch & Cache.put guard enforcing GET, same-origin, ok status, and basic response type.",
+  "type": "module",
+  "main": "./src/sw-guard.js",
+  "exports": {
+    ".": "./src/sw-guard.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "homepage": "https://dopabrain.com/vanilla-sw-guard/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swp1234/vanilla-sw-guard.git"
+  }
+}
